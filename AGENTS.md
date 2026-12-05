@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-ShopLedger is a CommonJS Node/Express application. `server.js` serves `public/` and mounts API routers from `routes/`. Keep HTTP handling in `routes/` and reusable business rules in `lib/` (pricing, tax, inventory, orders, ledger, invoices, and reports). `config.js` contains shop and application settings. ShopLedger reads `data/seed.json` until the first write creates the local database at `data/db.json`. `public/` contains the HTML, browser JavaScript, and CSS. `test/` contains automated tests. See the [architecture diagram](docs/architecture.svg) for request flows and module relationships.
+ShopLedger is a CommonJS Node/Express application. `server.js` serves `public/` and mounts API routers from `routes/`. Keep HTTP handling in `routes/` and reusable business rules in `lib/` (pricing, tax, inventory, orders, ledger, invoices, and reports). `config.js` contains shop and application settings. `data/db.json` is the workshop sample database and the app's write target. If it is missing, the app reads `data/seed.json` until the first write. `public/` contains the HTML, browser JavaScript, and CSS. `test/` contains automated tests. See the [architecture diagram](docs/architecture.svg) for request flows and module relationships.
 
 ## Order and billing behavior
 
@@ -31,4 +31,4 @@ No Git history is available in this checkout to establish commit conventions. Us
 
 ## Security & Data
 
-Do not put real credentials or customer data in commits. Set `SHOPLEDGER_ADMIN_KEY` in the environment to enable admin export. Keep `data/db.json` local and use `data/seed.json` for shareable demo data. Preserve existing database fields unless a migration or compatibility plan is included.
+Do not put real credentials or customer data in commits. Set `SHOPLEDGER_ADMIN_KEY` in the environment to enable admin export. Commit only workshop sample records in `data/db.json`. Preserve existing database fields unless a migration or compatibility plan is included.
